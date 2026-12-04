@@ -34,10 +34,10 @@ def upload(repo,rel,path,name,sha,size,auth):
             if (match.get('digest'),match['size'])!=('sha256:'+sha,size):raise RuntimeError('existing different asset '+name)
             break
         if len(assets)<100:
-            dest=urllib.parse.urlsplit(rel['upload_url'].split('{')[0]);http=http.client.HTTPSConnection(dest.hostname,timeout=600)
+            dest=urllib.parse.urlsplit(rel['upload_url'].split('{')[0]);conn=http.client.HTTPSConnection(dest.hostname,timeout=600)
             with path.open('rb') as src:
-                http.request('POST',dest.path+'?'+urllib.parse.urlencode({'name':name}),body=src,headers={'Authorization':'Bearer '+auth,'User-Agent':'dew-wheel-index','Content-Length':str(size),'Content-Type':'application/octet-stream'})
-                ans=http.getresponse();data=ans.read();http.close()
+                conn.request('POST',dest.path+'?'+urllib.parse.urlencode({'name':name}),body=src,headers={'Authorization':'Bearer '+auth,'User-Agent':'dew-wheel-index','Content-Length':str(size),'Content-Type':'application/octet-stream'})
+                ans=conn.getresponse();data=ans.read();conn.close()
             if ans.status!=201:raise RuntimeError(f'asset {name}: {ans.status} {data[:160]!r}')
             match=json.loads(data);break
     if not match or match.get('digest')!='sha256:'+sha:raise ValueError('missing or corrupt uploaded asset '+name)
