@@ -41,7 +41,8 @@ def upload(repo,rel,path,name,sha,size,auth):
             if ans.status!=201:raise RuntimeError(f'asset {name}: {ans.status} {data[:160]!r}')
             match=json.loads(data);break
     if not match or match.get('digest')!='sha256:'+sha:raise ValueError('missing or corrupt uploaded asset '+name)
-    with urllib.request.urlopen(match['browser_download_url'],timeout=180) as src:
+    fetch=urllib.request.Request(match['browser_download_url'],headers={'User-Agent':'dew-wheel-migration/1'})
+    with urllib.request.urlopen(fetch,timeout=180) as src:
         if hashlib.file_digest(src,'sha256').hexdigest()!=sha:raise ValueError('public bytes disagree for '+name)
     return match['browser_download_url']
 
@@ -52,7 +53,8 @@ def copy_one(row,auth,repo,tag,target):
     if urllib.parse.urlsplit(input_url).hostname not in ('pypi.dewml.dev','github.com'):raise ValueError('untrusted release source')
     with tempfile.TemporaryDirectory() as td:
         p=Path(td)/'source';h=hashlib.sha256();n=0
-        with urllib.request.urlopen(input_url,timeout=180) as src,p.open('wb') as out:
+        fetch=urllib.request.Request(input_url,headers={'User-Agent':'dew-wheel-migration/1','Accept-Encoding':'identity'})
+        with urllib.request.urlopen(fetch,timeout=180) as src,p.open('wb') as out:
             while block:=src.read(1048576):n+=len(block);h.update(block);out.write(block)
         if n!=size or h.hexdigest()!=want:raise ValueError('source verification failed for '+key)
         final=release(repo,tag,auth,target);ret=upload(repo,final,p,name,want,n,auth)
