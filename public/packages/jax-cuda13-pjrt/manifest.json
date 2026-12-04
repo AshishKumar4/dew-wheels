@@ -309,5 +309,17 @@
   "metadata_sha256": "1256186447dbb6ac82709a33813a757a7039a9d37e2c6b970b143c6c813f6506",
   "requires_python": "",
   "sha256": "f031f3cc194ae24f4db3ed458f024eb2527420c3253657510302fd549362b91c"
+ },
+ "jax_cuda13_pjrt-0.12.2.post9-py3-none-manylinux_2_27_aarch64.whl": {
+  "base": "afba2e5757838b28750a1fdcdc0c166c69f25927",
+  "metadata_sha256": "93e7de0a7cbc1a7a43f69527de36275fa754c7f7aaa1cf99708db32917c9908d",
+  "requires_python": "",
+  "sha256": "000bd44ce39c42ad8227ded36bcf42cd7575f9389c3630a983ff53992da5d292"
+ },
+ "jax_cuda13_pjrt-0.12.2.post9-py3-none-manylinux_2_27_x86_64.whl": {
+  "base": "afba2e5757838b28750a1fdcdc0c166c69f25927",
+  "metadata_sha256": "93e7de0a7cbc1a7a43f69527de36275fa754c7f7aaa1cf99708db32917c9908d",
+  "requires_python": "",
+  "sha256": "7c3bb344d5f33591b6c9f62c8e74ee52e7b77ca9dda1e2b6550ef5b580e3cb8a"
  }
 }

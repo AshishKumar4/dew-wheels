@@ -662,5 +662,11 @@
   "metadata_sha256": "f93e445c3fd3b90a47400cbf886edbefec328e68489c5a4665ed797a0b8af2b6",
   "requires_python": ">=3.12",
   "sha256": "a7a6c5eab4780302ad83e26a5c6be7328355a9a32f860b75b26ce334924afc98"
+ },
+ "jax-0.12.2.post9-py3-none-any.whl": {
+  "base": "afba2e5757838b28750a1fdcdc0c166c69f25927",
+  "metadata_sha256": "757d297449c2df230d0582f7eb403904909abb1009a2151d6e9a73d610c31a87",
+  "requires_python": ">=3.12",
+  "sha256": "a9f4e8792261e703c98e0a73b46ff5a9d283366a2fcc0ded8cc764877b733667"
  }
 }

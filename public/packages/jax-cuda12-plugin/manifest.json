@@ -991,5 +991,41 @@
   "metadata_sha256": "6549f348f7da9d94eda9db87b35808fdfb993174d73a8c3e282af5f0fb0996ca",
   "requires_python": ">=3.12",
   "sha256": "f3e1405c1fc9dd87f4e4f94b8975b71ed3722bc590d7d2a4ce97159a856f74fa"
+ },
+ "jax_cuda12_plugin-0.12.2.post9-cp312-cp312-manylinux_2_27_aarch64.whl": {
+  "base": "afba2e5757838b28750a1fdcdc0c166c69f25927",
+  "metadata_sha256": "d8b0aa95509b8060a5bc558e8e05cf93be181ed8b0d84b7d7475f7368ad61519",
+  "requires_python": ">=3.12",
+  "sha256": "d6f9a7dc90079cd4c6bddcea199c41a3346546693609a60916c32180c88ebf2c"
+ },
+ "jax_cuda12_plugin-0.12.2.post9-cp312-cp312-manylinux_2_27_x86_64.whl": {
+  "base": "afba2e5757838b28750a1fdcdc0c166c69f25927",
+  "metadata_sha256": "d8b0aa95509b8060a5bc558e8e05cf93be181ed8b0d84b7d7475f7368ad61519",
+  "requires_python": ">=3.12",
+  "sha256": "783fa872f4969ec757069f31ff580687f163d885a57071a7c4f04bcc144ded59"
+ },
+ "jax_cuda12_plugin-0.12.2.post9-cp313-cp313-manylinux_2_27_aarch64.whl": {
+  "base": "afba2e5757838b28750a1fdcdc0c166c69f25927",
+  "metadata_sha256": "d8b0aa95509b8060a5bc558e8e05cf93be181ed8b0d84b7d7475f7368ad61519",
+  "requires_python": ">=3.12",
+  "sha256": "e17db0167e99d9af032c8bdf5389f86296c5e010f90048b3d192818674deb819"
+ },
+ "jax_cuda12_plugin-0.12.2.post9-cp313-cp313-manylinux_2_27_x86_64.whl": {
+  "base": "afba2e5757838b28750a1fdcdc0c166c69f25927",
+  "metadata_sha256": "d8b0aa95509b8060a5bc558e8e05cf93be181ed8b0d84b7d7475f7368ad61519",
+  "requires_python": ">=3.12",
+  "sha256": "659ef214ecef1e579b4fc751ebec3ecd1c77d88ee12bb71695ce1badad823786"
+ },
+ "jax_cuda12_plugin-0.12.2.post9-cp314-cp314-manylinux_2_27_aarch64.whl": {
+  "base": "afba2e5757838b28750a1fdcdc0c166c69f25927",
+  "metadata_sha256": "d8b0aa95509b8060a5bc558e8e05cf93be181ed8b0d84b7d7475f7368ad61519",
+  "requires_python": ">=3.12",
+  "sha256": "6c712d3b7ab264f5ea7f982a76259bb60d7fcb9a55fc1c8282d7d9ea836d8104"
+ },
+ "jax_cuda12_plugin-0.12.2.post9-cp314-cp314-manylinux_2_27_x86_64.whl": {
+  "base": "afba2e5757838b28750a1fdcdc0c166c69f25927",
+  "metadata_sha256": "d8b0aa95509b8060a5bc558e8e05cf93be181ed8b0d84b7d7475f7368ad61519",
+  "requires_python": ">=3.12",
+  "sha256": "d3a8d4ccee397f137c1624ba7c025b8facdae58e74ad52ccc3550985624ea322"
  }
 }
