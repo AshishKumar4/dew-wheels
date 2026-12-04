@@ -1,0 +1,52 @@
+{
+ "dew_cutlass_cu12-0.1.0-py3-none-manylinux_2_28_aarch64.whl": {
+  "metadata_sha256": "3d52916ba7ca33f08aaf451dda5c4fc8a7534de0c7c357e61e64f080d05d8a4f",
+  "requires_python": ">=3.11",
+  "sha256": "0f7a00fb929343afbcbd5c02c632447c60281e8f4e16f6409e802da287a1da0a"
+ },
+ "dew_cutlass_cu12-0.1.0-py3-none-manylinux_2_28_x86_64.whl": {
+  "metadata_sha256": "3d52916ba7ca33f08aaf451dda5c4fc8a7534de0c7c357e61e64f080d05d8a4f",
+  "requires_python": ">=3.11",
+  "sha256": "5cb87ddaf0e7d38ab60bd5d2d3b80c8470f248e3823b999666120175284d0613"
+ },
+ "dew_cutlass_cu12-0.2.0-py3-none-manylinux_2_28_aarch64.whl": {
+  "metadata_sha256": "4bb4ee7f9128e3100e9c9f7ac335bf22c5e4352f104dfb3c98311e2cf1ede280",
+  "requires_python": ">=3.11",
+  "sha256": "d6c2267237d20d2c0cb2dd352f9a05c16195e08a979568e3bc1968848c306655"
+ },
+ "dew_cutlass_cu12-0.2.0-py3-none-manylinux_2_28_x86_64.whl": {
+  "metadata_sha256": "4bb4ee7f9128e3100e9c9f7ac335bf22c5e4352f104dfb3c98311e2cf1ede280",
+  "requires_python": ">=3.11",
+  "sha256": "0836622370e57582b0a97d280a66cd835a8745d4d09b20c9c6b7126739d38d9d"
+ },
+ "dew_cutlass_cu12-0.2.1-py3-none-manylinux_2_28_aarch64.whl": {
+  "metadata_sha256": "bb3f6dd5ea1546f0bd2bf175d54b31917cdf4eee4a45d9a2b37dfa301376ed10",
+  "requires_python": ">=3.11",
+  "sha256": "00f60f44e4cc62e223ec4f27aa5485092d6c16e12a04ffe3cc885b800e7e7659"
+ },
+ "dew_cutlass_cu12-0.2.1-py3-none-manylinux_2_28_x86_64.whl": {
+  "metadata_sha256": "bb3f6dd5ea1546f0bd2bf175d54b31917cdf4eee4a45d9a2b37dfa301376ed10",
+  "requires_python": ">=3.11",
+  "sha256": "bf4540434442b706b3a3c91c9be927e5ac479e1b73d4d05e91e729e3a09d6fcf"
+ },
+ "dew_cutlass_cu12-0.2.2-py3-none-manylinux_2_28_aarch64.whl": {
+  "metadata_sha256": "dcef61c58bd1fb965e8fa934eb09b34526a74d23bdc7d1e02d3a8cc4230fc3ac",
+  "requires_python": ">=3.11",
+  "sha256": "005fe3720789f73a11d7e08f6a0d21c4380a38e54c1e45e8e9209e4be9db3e18"
+ },
+ "dew_cutlass_cu12-0.2.2-py3-none-manylinux_2_28_x86_64.whl": {
+  "metadata_sha256": "dcef61c58bd1fb965e8fa934eb09b34526a74d23bdc7d1e02d3a8cc4230fc3ac",
+  "requires_python": ">=3.11",
+  "sha256": "82a9cf371419cc7d9c37eaabd92685a4354ced390ae97aefc8058a03d899cebf"
+ },
+ "dew_cutlass_cu12-0.2.3-py3-none-manylinux_2_28_aarch64.whl": {
+  "metadata_sha256": "c34246877d2c6dc0f457bcb11256032523517b75ad68695dce687e4e180da4df",
+  "requires_python": ">=3.11",
+  "sha256": "a990994e008f0b82d8574074e628b917d7ad59aede80efa7623e89ee0504b7b7"
+ },
+ "dew_cutlass_cu12-0.2.3-py3-none-manylinux_2_28_x86_64.whl": {
+  "metadata_sha256": "c34246877d2c6dc0f457bcb11256032523517b75ad68695dce687e4e180da4df",
+  "requires_python": ">=3.11",
+  "sha256": "65525780cb26b1bc739bd6b041baedca621ce02f52743c7feb79158c82352c13"
+ }
+}

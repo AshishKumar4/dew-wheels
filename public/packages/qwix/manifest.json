@@ -1,0 +1,32 @@
+{
+ "qwix-0.1.8-py3-none-any.whl": {
+  "metadata_sha256": "e0a54d8a2b79cd6fe4230a8e3c4348daa9c1e6aed9fb6a08465abc09ef433504",
+  "requires_python": ">=3.10",
+  "sha256": "0f4686f7f10a1168787fac4fbaf4d9883bcb8f78a01f2ff1cd3834d39f859b12"
+ },
+ "qwix-0.1.8.post1-py3-none-any.whl": {
+  "metadata_sha256": "341e25a6e78f8a4d71657ce8b4928a6942fb422c8d788ed45b9540b7c70914c3",
+  "requires_python": ">=3.10",
+  "sha256": "d95fc538ffc603889264425cba6bd97133ff86739d4dfdaa1a65b0404beb05b7"
+ },
+ "qwix-0.1.8.post2-py3-none-any.whl": {
+  "metadata_sha256": "1850004979d56cd16274751d9a6d5984ba930b6f933c8a297b8868a6b86adec4",
+  "requires_python": ">=3.10",
+  "sha256": "fd698fe4386364029bcbffd2892876a213c34fb2bb89e405cd8dab8027f1eaba"
+ },
+ "qwix-0.1.8.post3-py3-none-any.whl": {
+  "metadata_sha256": "2288085bc150bf079857c54e06a581eaa7a22320b7932817a5241eb673e4678f",
+  "requires_python": ">=3.10",
+  "sha256": "a3dbfcec035a95c64825ed5ea9e6f78c51e2a95f5f30d53326ca416cf4ebda39"
+ },
+ "qwix-0.1.8.post4-py3-none-any.whl": {
+  "metadata_sha256": "0f6353b901c750e77f2c40b0ece20604e309af1419fd56fe7583b72270a55fa8",
+  "requires_python": ">=3.10",
+  "sha256": "1a228fb6b45739f40c9f8f6c3db1fd15caa74d5f1c14019c9829d18093720a9e"
+ },
+ "qwix-0.1.8.post5-py3-none-any.whl": {
+  "metadata_sha256": "c7713055f324ea19826699065762bb63306b2ac4c39ba40911fcb8e605815663",
+  "requires_python": ">=3.10",
+  "sha256": "9e630162618f004256dda41810d82c67be5e0929d722f0990fa4b604314165f8"
+ }
+}

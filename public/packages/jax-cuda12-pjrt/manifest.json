@@ -1,0 +1,313 @@
+{
+ "jax_cuda12_pjrt-0.12.0.1-py3-none-manylinux_2_27_aarch64.whl": {
+  "metadata_sha256": "abbe1aab4bb8e7f6c22927d9e043f906aa0f59ca5c09454b0d8aefd4f89841c2",
+  "requires_python": "",
+  "sha256": "e6aa6c58c5420c1bda22db31a2f6c5c1d0a66cb701eeb731feae44fef197717c"
+ },
+ "jax_cuda12_pjrt-0.12.0.1-py3-none-manylinux_2_27_x86_64.whl": {
+  "metadata_sha256": "abbe1aab4bb8e7f6c22927d9e043f906aa0f59ca5c09454b0d8aefd4f89841c2",
+  "requires_python": "",
+  "sha256": "5ec28e06198d094031c37590b4ea753ae8cde4879ab4b60baf40f0dffb673286"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post103-py3-none-manylinux_2_27_aarch64.whl": {
+  "metadata_sha256": "834df1c97a04883d7934430b95dea77acd09f8fec918e69a1b9088a3ece20b9b",
+  "requires_python": "",
+  "sha256": "f616963e15e3a197ccbe3e17c1fd9c07205ca1326796d84f84fb422dfcaa8210"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post103-py3-none-manylinux_2_27_x86_64.whl": {
+  "metadata_sha256": "834df1c97a04883d7934430b95dea77acd09f8fec918e69a1b9088a3ece20b9b",
+  "requires_python": "",
+  "sha256": "79c2f77462fa8d2f8604b3fce5a098d0819ea15d9b9c9eae6a190e3ebad37fda"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post111-py3-none-manylinux_2_27_aarch64.whl": {
+  "metadata_sha256": "54f783cc4a678f4adb23c049527b9bec82dd3ecb926e0f77f3c3ec2e52b665ad",
+  "requires_python": "",
+  "sha256": "42dc416a153e56dc16b0bddcee48b86de89a4795befc6fc659f8afc622b12c7d"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post111-py3-none-manylinux_2_27_x86_64.whl": {
+  "metadata_sha256": "54f783cc4a678f4adb23c049527b9bec82dd3ecb926e0f77f3c3ec2e52b665ad",
+  "requires_python": "",
+  "sha256": "ddb3de46f8a75c0b9870b4ca51f905190de9456aa14b1d1c1ae2526c2ebcfb16"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post114-py3-none-manylinux_2_27_aarch64.whl": {
+  "metadata_sha256": "1e384d336c9d96b6205ac9fcd3c08bfa681a9c5cd3e3b93cdedb5d758593c283",
+  "requires_python": "",
+  "sha256": "c2dd163b09754fe746f60b44ae0a86537d65019312cda69489037bb9ca9d2e2b"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post114-py3-none-manylinux_2_27_x86_64.whl": {
+  "metadata_sha256": "1e384d336c9d96b6205ac9fcd3c08bfa681a9c5cd3e3b93cdedb5d758593c283",
+  "requires_python": "",
+  "sha256": "50bc6f2004082561070377ebde822ed9c3e992dc50dcf9a31afeaeb879693a1b"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post117-py3-none-manylinux_2_27_aarch64.whl": {
+  "metadata_sha256": "2aac614e9ea030270a0bb09bba7696d7fad7d4a3ebd2fcf57a80867235c60e58",
+  "requires_python": "",
+  "sha256": "2f579c1e09a8bf1a574fa7b2e0fcaf9afee068c9411f56219cb8ef69d31896ca"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post117-py3-none-manylinux_2_27_x86_64.whl": {
+  "metadata_sha256": "2aac614e9ea030270a0bb09bba7696d7fad7d4a3ebd2fcf57a80867235c60e58",
+  "requires_python": "",
+  "sha256": "0548584d14c54e8c8d256ea1f1f02efc6674749e647e09598cf2cb7b32a2033d"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post118-py3-none-manylinux_2_27_aarch64.whl": {
+  "metadata_sha256": "db5e8be5ffb3756b21045852f011a399008cf5295bab9373a3c19256b2642d3b",
+  "requires_python": "",
+  "sha256": "255916a7653daaa4ae2afae985a0384c1d5895a830ed37cfe641ecb92e9c7ab5"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post118-py3-none-manylinux_2_27_x86_64.whl": {
+  "metadata_sha256": "db5e8be5ffb3756b21045852f011a399008cf5295bab9373a3c19256b2642d3b",
+  "requires_python": "",
+  "sha256": "cab3bf179d8dca04e53e353ef98a644b3fccbe95c28d3221db5fc17bb549583b"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post120-py3-none-manylinux_2_27_aarch64.whl": {
+  "metadata_sha256": "3b7125f131a73f484109248277570ab28694f36bc3fde4144b8cf9a5d3e25133",
+  "requires_python": "",
+  "sha256": "a01cb72ddf89c7198235b486f597d7cd6d2e8ef079893ecc7a928ba18eb823e2"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post120-py3-none-manylinux_2_27_x86_64.whl": {
+  "metadata_sha256": "3b7125f131a73f484109248277570ab28694f36bc3fde4144b8cf9a5d3e25133",
+  "requires_python": "",
+  "sha256": "7cee32359e4d85acf839056ee10fc13adec229046899b8960145eabda02a5376"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post124-py3-none-manylinux_2_27_aarch64.whl": {
+  "metadata_sha256": "84f154167f14dc6c508b66d65a9676390d9d1031f6c152cd7023e496d8a88fd5",
+  "requires_python": "",
+  "sha256": "e30c68e529f9266180b20f4ad02c4c2bfd190b9d04197ae1e7abb435bbd7fd12"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post124-py3-none-manylinux_2_27_x86_64.whl": {
+  "metadata_sha256": "84f154167f14dc6c508b66d65a9676390d9d1031f6c152cd7023e496d8a88fd5",
+  "requires_python": "",
+  "sha256": "127cc94816452cee4d94fff1ba6a5562971c36d1b98a78b1d181049871529319"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post125-py3-none-manylinux_2_27_aarch64.whl": {
+  "metadata_sha256": "8bd93ebb5799128aeab3199ee230e87d1da50c85cdb0785e131b292d05d975e3",
+  "requires_python": "",
+  "sha256": "7c6f837ecdbbdf151f42d6b15a1c34db5fb795f5340c43bc72455bf4db5143a2"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post125-py3-none-manylinux_2_27_x86_64.whl": {
+  "metadata_sha256": "8bd93ebb5799128aeab3199ee230e87d1da50c85cdb0785e131b292d05d975e3",
+  "requires_python": "",
+  "sha256": "3d1b06c3832842ec3ff31dbdc7a9a33bb453ceda4470e3184f363f0daca648a1"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post126-py3-none-manylinux_2_27_aarch64.whl": {
+  "metadata_sha256": "6681f09db4f50ad369dcd6dcd63ebf020ea5593211b3752f18393204f33e02ed",
+  "requires_python": "",
+  "sha256": "ac329db5f74028e172b0bfbfb1fcbbdbc5256eb375ab8ccf0da5382bc88fc66d"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post126-py3-none-manylinux_2_27_x86_64.whl": {
+  "metadata_sha256": "6681f09db4f50ad369dcd6dcd63ebf020ea5593211b3752f18393204f33e02ed",
+  "requires_python": "",
+  "sha256": "c919d9992d2e0c5e1bc5c90c6feb79a3ef45d8a8943ceca9e30b0f2b7a3894a6"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post127-py3-none-manylinux_2_27_aarch64.whl": {
+  "metadata_sha256": "c7af4c7f9ab8cb24274dad7e455b326138124c781a53bc7532b73ad83cbf69f5",
+  "requires_python": "",
+  "sha256": "d4c98d0ea63bd034416eb1ccdc0518174263589786131471c4829c77fa6bcaa4"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post127-py3-none-manylinux_2_27_x86_64.whl": {
+  "metadata_sha256": "c7af4c7f9ab8cb24274dad7e455b326138124c781a53bc7532b73ad83cbf69f5",
+  "requires_python": "",
+  "sha256": "1a53bf47eda5835d2aa694182d5eeea08e21b4179eaf886736a626e8922c1596"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post129-py3-none-manylinux_2_27_aarch64.whl": {
+  "metadata_sha256": "9ad243d9efb40135accede9e9bb3412ac7dbf22311f55ffa18e9887db5593d2c",
+  "requires_python": "",
+  "sha256": "b5f076bc82a2ac7aafd30778fcdf0fced5474291ec276d205085a970cdf604b3"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post129-py3-none-manylinux_2_27_x86_64.whl": {
+  "metadata_sha256": "9ad243d9efb40135accede9e9bb3412ac7dbf22311f55ffa18e9887db5593d2c",
+  "requires_python": "",
+  "sha256": "af6f81ffbd685476ad6005681af0b512922ec838f48aee7dfa20fe7f1270247e"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post131-py3-none-manylinux_2_27_aarch64.whl": {
+  "metadata_sha256": "827f14f076d3b050e103ca9eb9dbc52ff67ed388598b58039f9cbdd5fb63dfcc",
+  "requires_python": "",
+  "sha256": "c3572b5a8a34093069f2aa87b3158f194c57929b62f8ced3c9632e6d3da15bc8"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post131-py3-none-manylinux_2_27_x86_64.whl": {
+  "metadata_sha256": "827f14f076d3b050e103ca9eb9dbc52ff67ed388598b58039f9cbdd5fb63dfcc",
+  "requires_python": "",
+  "sha256": "74c6dbf6e6bf3c1fa4a2ce346e0070a5ad5a9779835a2e2e2c86c23775f22251"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post132-py3-none-manylinux_2_27_aarch64.whl": {
+  "metadata_sha256": "d7f74edbdd25a378e6ce3ccfa2965206b4c1eef5f925b5e7f228190757aa74af",
+  "requires_python": "",
+  "sha256": "cbf19937a60ce9c918d2676a58c211f6ad51ca061e129345b57efa835f487d13"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post132-py3-none-manylinux_2_27_x86_64.whl": {
+  "metadata_sha256": "d7f74edbdd25a378e6ce3ccfa2965206b4c1eef5f925b5e7f228190757aa74af",
+  "requires_python": "",
+  "sha256": "e89bef42c3d1f1be60a2f10493cf2b97db5af46681600d9cf080ed5a4e435f75"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post142-py3-none-manylinux_2_27_aarch64.whl": {
+  "metadata_sha256": "3cd5dce10277b0205af89217a545282b8b15584406abced9b3160f99891a519f",
+  "requires_python": "",
+  "sha256": "2d7db95b44a5bc79652bef71ff61fc765df2d7bc89293700459b6da9f09b2687"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post142-py3-none-manylinux_2_27_x86_64.whl": {
+  "metadata_sha256": "3cd5dce10277b0205af89217a545282b8b15584406abced9b3160f99891a519f",
+  "requires_python": "",
+  "sha256": "de591a289c9b74246e85bdacaf154e187d102f3c3d2ade79cc149928cc821017"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post43-py3-none-manylinux_2_27_aarch64.whl": {
+  "metadata_sha256": "2767446d9fb793e3a923fe3e2e4ba20153c9875af3a230e1c5ac1fb02b86eaaf",
+  "requires_python": "",
+  "sha256": "c2567b57cb1169efc912e5628c7794cffe27b1c2b5276f74966740a72d9bde43"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post43-py3-none-manylinux_2_27_x86_64.whl": {
+  "metadata_sha256": "2767446d9fb793e3a923fe3e2e4ba20153c9875af3a230e1c5ac1fb02b86eaaf",
+  "requires_python": "",
+  "sha256": "eef584110baaa44950a3ad34251687a24bfc5b68df0ee108d2fad4760b6430d0"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post44-py3-none-manylinux_2_27_aarch64.whl": {
+  "metadata_sha256": "bd9f047ea0a28fbcc5a194f18a36efe6b76c7be77a0e929622df6635c9253a0f",
+  "requires_python": "",
+  "sha256": "e234c753b487eabdef24026c8b749a3bde8521cf2c1d76383b617ab801faaa49"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post44-py3-none-manylinux_2_27_x86_64.whl": {
+  "metadata_sha256": "bd9f047ea0a28fbcc5a194f18a36efe6b76c7be77a0e929622df6635c9253a0f",
+  "requires_python": "",
+  "sha256": "2afcf7fec14102a1b4afe47c6d8656e8ef2c155e0137602dd9ba1422e22a0d84"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post45-py3-none-manylinux_2_27_aarch64.whl": {
+  "metadata_sha256": "fecdd8113de4a653f9415dabd33b5e4de12ae2d6a671a09ef2206aa58949c5b8",
+  "requires_python": "",
+  "sha256": "c1d142eecf1f1893b19296716242581c1c9038802ef628fa2dd3a7fafbf4ddac"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post45-py3-none-manylinux_2_27_x86_64.whl": {
+  "metadata_sha256": "fecdd8113de4a653f9415dabd33b5e4de12ae2d6a671a09ef2206aa58949c5b8",
+  "requires_python": "",
+  "sha256": "9b10eebcb9239790b9cd1848922e52547490142bd30d2aaf532964ae656994fe"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post67-py3-none-manylinux_2_27_aarch64.whl": {
+  "metadata_sha256": "eb07404fe3cc9b99739f14692a1560e81d4f9c38fe93de7b99bd0c7bbe48874e",
+  "requires_python": "",
+  "sha256": "3431427d8df00d334eaf128c3d03375d9b266b1734e575dc33c8638f737aeec2"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post67-py3-none-manylinux_2_27_x86_64.whl": {
+  "metadata_sha256": "eb07404fe3cc9b99739f14692a1560e81d4f9c38fe93de7b99bd0c7bbe48874e",
+  "requires_python": "",
+  "sha256": "30a82152854359fcfc3e01627cc8a8396b52a41935bfd8cae09a4e618c98cc6b"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post72-py3-none-manylinux_2_27_aarch64.whl": {
+  "metadata_sha256": "fa94473cd5ad013cd1da581c20b2e8756ff232e5fa868ff68e867dd332cf3eb7",
+  "requires_python": "",
+  "sha256": "3c832d1b2ba49b750d7890d87f99aed97b5003d312d718bc31c4531d48c4126a"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post72-py3-none-manylinux_2_27_x86_64.whl": {
+  "metadata_sha256": "fa94473cd5ad013cd1da581c20b2e8756ff232e5fa868ff68e867dd332cf3eb7",
+  "requires_python": "",
+  "sha256": "30ec9ee570ed783d8a5c487382974c9e8929d42e2a390af0d6f7a2ba41dcf541"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post73-py3-none-manylinux_2_27_aarch64.whl": {
+  "metadata_sha256": "47a61ddb30c54305ce628558ad489e34c40ddc7394010812a897e811707b0f3a",
+  "requires_python": "",
+  "sha256": "44df8977a301bd23f2dc24c983d1c824a4120f1193fa7b0b0ace5e283c27f8cb"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post73-py3-none-manylinux_2_27_x86_64.whl": {
+  "metadata_sha256": "47a61ddb30c54305ce628558ad489e34c40ddc7394010812a897e811707b0f3a",
+  "requires_python": "",
+  "sha256": "f212f42b488736d3fe5809d0afe853d56666d47865def874aa47e9423474a52f"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post74-py3-none-manylinux_2_27_aarch64.whl": {
+  "metadata_sha256": "b67b6de2195ed14f39cbd9c44c9ddcfeb0c924885dd99cf37ea937fc47368bbe",
+  "requires_python": "",
+  "sha256": "6e67c8e9b7b1f841668d298c6dea3fea41cd512dd13b3e549728a3c00171b702"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post74-py3-none-manylinux_2_27_x86_64.whl": {
+  "metadata_sha256": "b67b6de2195ed14f39cbd9c44c9ddcfeb0c924885dd99cf37ea937fc47368bbe",
+  "requires_python": "",
+  "sha256": "ad50b05457071b03e714dd3c4555b90f8d2104feb9c83ed8a2f02c8fe7505425"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post75-py3-none-manylinux_2_27_aarch64.whl": {
+  "metadata_sha256": "cac2d543d15ce0454aa7123353af06cbeb41f05ab04c26205d600661f2486987",
+  "requires_python": "",
+  "sha256": "0a22f816767ba7f3dd4293167e2dca6455c31a6d3abf2b00a6f1aac8dacbc3c2"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post75-py3-none-manylinux_2_27_x86_64.whl": {
+  "metadata_sha256": "cac2d543d15ce0454aa7123353af06cbeb41f05ab04c26205d600661f2486987",
+  "requires_python": "",
+  "sha256": "c4f7b9ed8c4d650d8c5b9bf74b41a134b23355ec0b9ec6a26f041c36d0ec64ee"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post79-py3-none-manylinux_2_27_aarch64.whl": {
+  "metadata_sha256": "fb6d292aba0028469fa0e3e78c2f40a5898477c9c2c76d077ff67d6591581b9a",
+  "requires_python": "",
+  "sha256": "4e9505e986f1af6c773538de347bb6793386aebc302a47e897a647cde9cb9991"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post79-py3-none-manylinux_2_27_x86_64.whl": {
+  "metadata_sha256": "fb6d292aba0028469fa0e3e78c2f40a5898477c9c2c76d077ff67d6591581b9a",
+  "requires_python": "",
+  "sha256": "3685d0434092c0692fefeac7001532772ce8bd0e064aa70ff7d87e8ff1d7fae5"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post80-py3-none-manylinux_2_27_aarch64.whl": {
+  "metadata_sha256": "6aeeb3e1b0ce407b0e3bf02e866b0196e6171a66adbbf39d0d9d2bd3a6f1b057",
+  "requires_python": "",
+  "sha256": "8bd08f53d59d906190a265cf336a39afc3454760b45e8b6a5e4a3fe8b669e893"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post80-py3-none-manylinux_2_27_x86_64.whl": {
+  "metadata_sha256": "6aeeb3e1b0ce407b0e3bf02e866b0196e6171a66adbbf39d0d9d2bd3a6f1b057",
+  "requires_python": "",
+  "sha256": "8211a6c4bccf17dd6114aef2bc9a0ace2aa4009621ed98b5256b0e5eabd1da17"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post81-py3-none-manylinux_2_27_aarch64.whl": {
+  "metadata_sha256": "893c16dcad6bc68c5d2f0fbd7199a3739ff0d34f025b9548e7000a667199299b",
+  "requires_python": "",
+  "sha256": "c763007d03489ab213e8c4fa77e72cec7987eab75b48ad7fd92d1385a6a733f3"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post81-py3-none-manylinux_2_27_x86_64.whl": {
+  "metadata_sha256": "893c16dcad6bc68c5d2f0fbd7199a3739ff0d34f025b9548e7000a667199299b",
+  "requires_python": "",
+  "sha256": "7f64016d91c44707ea0b87ce9dfea5bd0deac427f55bfc316e5247ca82908d72"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post90-py3-none-manylinux_2_27_x86_64.whl": {
+  "metadata_sha256": "bc52935fc06b743fe9eaa043671c15e008808a7700924277aaec26ae96826c06",
+  "requires_python": "",
+  "sha256": "49808cd857c5e02132fc5d03ef4fad305e27320e510480ce7f1d807916b762f4"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post96-py3-none-manylinux_2_27_aarch64.whl": {
+  "metadata_sha256": "132f964f82ea4b733e5d586cd7771aa00bf7f37c319443e5a0744cd6ea848629",
+  "requires_python": "",
+  "sha256": "c604210fc69d2a5971dae9cdb38bc78a0b433536e72e422d8debe74dd515f871"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post96-py3-none-manylinux_2_27_x86_64.whl": {
+  "metadata_sha256": "132f964f82ea4b733e5d586cd7771aa00bf7f37c319443e5a0744cd6ea848629",
+  "requires_python": "",
+  "sha256": "ddeba19b9719032f79a1ddcf8b78d7afe151b876764859b0ad982b0919a159e4"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post98-py3-none-manylinux_2_27_aarch64.whl": {
+  "metadata_sha256": "fb73598b05b2fd2ebfaa2bba85256d9fa85dac0c241d60944c9f5f280166a077",
+  "requires_python": "",
+  "sha256": "7514ab65b1a0cdb76b1a50aa2993c22ec5bd7cff718a7f42d5095e24f01a153f",
+  "yanked": "jaxlib 0.12.0.1.post99 crashes CPU processes with SIGFPE in XLA:CPU execution; post98's native wheels go with it; resolution falls back to stock jaxlib 0.12.0.1"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post98-py3-none-manylinux_2_27_x86_64.whl": {
+  "metadata_sha256": "fb73598b05b2fd2ebfaa2bba85256d9fa85dac0c241d60944c9f5f280166a077",
+  "requires_python": "",
+  "sha256": "ed5765540a9e400e1d5af498bf1bc7c89c81b9a969c9a18241297144f0f7af7c",
+  "yanked": "jaxlib 0.12.0.1.post99 crashes CPU processes with SIGFPE in XLA:CPU execution; post98's native wheels go with it; resolution falls back to stock jaxlib 0.12.0.1"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post99-py3-none-manylinux_2_27_aarch64.whl": {
+  "metadata_sha256": "de5cf83696165a717c3968b8bf48b61e5a34e0a94142cb1d810580fe4026e3c2",
+  "requires_python": "",
+  "sha256": "b2a4e7fedab92792bb468860b3eeca9daf2c2546608058dba9edf52d62700fe8",
+  "yanked": "jaxlib 0.12.0.1.post99 crashes CPU processes with SIGFPE in XLA:CPU execution; post98's native wheels go with it; resolution falls back to stock jaxlib 0.12.0.1"
+ },
+ "jax_cuda12_pjrt-0.12.0.1.post99-py3-none-manylinux_2_27_x86_64.whl": {
+  "metadata_sha256": "de5cf83696165a717c3968b8bf48b61e5a34e0a94142cb1d810580fe4026e3c2",
+  "requires_python": "",
+  "sha256": "6127b7466c181de612f140bb0b07e335c21eee12421cdc8d0ea0882dc9cda8e6",
+  "yanked": "jaxlib 0.12.0.1.post99 crashes CPU processes with SIGFPE in XLA:CPU execution; post98's native wheels go with it; resolution falls back to stock jaxlib 0.12.0.1"
+ },
+ "jax_cuda12_pjrt-0.12.2.post7-py3-none-manylinux_2_27_aarch64.whl": {
+  "base": "afba2e5757838b28750a1fdcdc0c166c69f25927",
+  "metadata_sha256": "4d87969df8e61feaaf950238639e94e073c64cf5f11ae9a47ca86948ed6dc367",
+  "requires_python": "",
+  "sha256": "c7c7f8b53dae576750c75cd14f408b61fea02cb3056eb8e766d3235b244f2d8f"
+ },
+ "jax_cuda12_pjrt-0.12.2.post7-py3-none-manylinux_2_27_x86_64.whl": {
+  "base": "afba2e5757838b28750a1fdcdc0c166c69f25927",
+  "metadata_sha256": "4d87969df8e61feaaf950238639e94e073c64cf5f11ae9a47ca86948ed6dc367",
+  "requires_python": "",
+  "sha256": "425e64980057c7f5910dde220726279e4a08a7ffba9bab1aae0fdc52c783587f"
+ }
+}

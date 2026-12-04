@@ -1,0 +1,12 @@
+{
+ "hyperdrone-0.1.10-py3-none-any.whl": {
+  "metadata_sha256": "dbc9789efee188d70cf0ec2a110a565ff729533c6ba400b765962dceff99d94f",
+  "requires_python": ">=3.10",
+  "sha256": "78ecba3a7c2ce7bebf53facc3551ed3f0cbe28d03c25a6f10071ce9178919b28"
+ },
+ "hyperdrone-0.1.10.post1-py3-none-any.whl": {
+  "metadata_sha256": "3c737fd15b39e7ea834d40eab9ba76f947f1e40b41cf2d4d90101e5e520073aa",
+  "requires_python": ">=3.10",
+  "sha256": "a05ef5d421328e7858fcbdb2819dde171d2728d5fbc4d66442da808bc4cab662"
+ }
+}

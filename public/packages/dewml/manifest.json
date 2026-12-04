@@ -1,0 +1,7 @@
+{
+ "dewml-0.2.0-py3-none-any.whl": {
+  "metadata_sha256": "ebcb767bc5e4e9927a4afc31a99025348df15fcb9ef6edb1e2928e09b695999d",
+  "requires_python": ">=3.12",
+  "sha256": "78024986fbf45c183fe62377997aba3d9ca918565fd5c50264ab15866d86a9a3"
+ }
+}

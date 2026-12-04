@@ -1,0 +1,182 @@
+{
+ "egglog-14.0.0-cp312-cp312-macosx_10_12_x86_64.macosx_11_0_arm64.macosx_10_12_universal2.whl": {
+  "metadata_sha256": "1bc378bf42b61b7b294e024a94e13d09e99ee1bfef6dee5544c11beb7840406f",
+  "requires_python": ">=3.12",
+  "sha256": "148db799dc218807914cb31511778872f66932e1c0f11618ef2fdcd64e955182"
+ },
+ "egglog-14.0.0-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl": {
+  "metadata_sha256": "1bc378bf42b61b7b294e024a94e13d09e99ee1bfef6dee5544c11beb7840406f",
+  "requires_python": ">=3.12",
+  "sha256": "8a40cbcbb69f11bda36842947eaf1045ee068abd29ad4e80faf07a3014dba29d"
+ },
+ "egglog-14.0.0-cp312-cp312-manylinux_2_17_ppc64.manylinux2014_ppc64.whl": {
+  "metadata_sha256": "1bc378bf42b61b7b294e024a94e13d09e99ee1bfef6dee5544c11beb7840406f",
+  "requires_python": ">=3.12",
+  "sha256": "369d521f5fc6e58a1be478b81b73ef8745c5e81b99befb176c949662e8e6ae54"
+ },
+ "egglog-14.0.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": {
+  "metadata_sha256": "1bc378bf42b61b7b294e024a94e13d09e99ee1bfef6dee5544c11beb7840406f",
+  "requires_python": ">=3.12",
+  "sha256": "4e8c905dc33cd377523232fd5966f379a3c1d25718ecbfb32dfe865977f6c492"
+ },
+ "egglog-14.0.0-cp312-cp312-win_amd64.whl": {
+  "metadata_sha256": "f20c27c778ad0a6249d9cf5ebade15749ec3e603d68fcc6361a059e1c84999cd",
+  "requires_python": ">=3.12",
+  "sha256": "c6350ef19ab6d5385c984e218af7a46c97f7fd96e2bc46af11cd0da3c0940804"
+ },
+ "egglog-14.0.0-cp313-cp313-macosx_10_12_x86_64.macosx_11_0_arm64.macosx_10_12_universal2.whl": {
+  "metadata_sha256": "1bc378bf42b61b7b294e024a94e13d09e99ee1bfef6dee5544c11beb7840406f",
+  "requires_python": ">=3.12",
+  "sha256": "f0fe0d53d3945e3150a0ee02db3ea7271c297e2bdb3409766250ffc0b10f520b"
+ },
+ "egglog-14.0.0-cp313-cp313-manylinux_2_17_aarch64.manylinux2014_aarch64.whl": {
+  "metadata_sha256": "1bc378bf42b61b7b294e024a94e13d09e99ee1bfef6dee5544c11beb7840406f",
+  "requires_python": ">=3.12",
+  "sha256": "81398dbe824471c3e8355a2904b863f291107999c47d73e1dc08dde6e74ad3ac"
+ },
+ "egglog-14.0.0-cp313-cp313-manylinux_2_17_ppc64.manylinux2014_ppc64.whl": {
+  "metadata_sha256": "1bc378bf42b61b7b294e024a94e13d09e99ee1bfef6dee5544c11beb7840406f",
+  "requires_python": ">=3.12",
+  "sha256": "9a7f5131ac2fb8ef353b5dfc154d4891218617e04d09a56b21c6c92953f215b7"
+ },
+ "egglog-14.0.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": {
+  "metadata_sha256": "1bc378bf42b61b7b294e024a94e13d09e99ee1bfef6dee5544c11beb7840406f",
+  "requires_python": ">=3.12",
+  "sha256": "e9aa7c0c8baa80527c16d3bd5eb5ff7dcc12c0b4dad63aacc365bc2f93c71aa4"
+ },
+ "egglog-14.0.0-cp313-cp313-win_amd64.whl": {
+  "metadata_sha256": "f20c27c778ad0a6249d9cf5ebade15749ec3e603d68fcc6361a059e1c84999cd",
+  "requires_python": ">=3.12",
+  "sha256": "2629ebb4cd1d3574095e5e6433d9fd2afd90bdf22a14c7eabc953027b5487e31"
+ },
+ "egglog-14.0.0-cp314-cp314-macosx_10_12_x86_64.macosx_11_0_arm64.macosx_10_12_universal2.whl": {
+  "metadata_sha256": "1bc378bf42b61b7b294e024a94e13d09e99ee1bfef6dee5544c11beb7840406f",
+  "requires_python": ">=3.12",
+  "sha256": "6533a0955932ed3c8d1bfce6a4e5c570248bbff312ed28631f68624e0c1ba6e9"
+ },
+ "egglog-14.0.0-cp314-cp314-manylinux_2_17_aarch64.manylinux2014_aarch64.whl": {
+  "metadata_sha256": "1bc378bf42b61b7b294e024a94e13d09e99ee1bfef6dee5544c11beb7840406f",
+  "requires_python": ">=3.12",
+  "sha256": "e48425f545dc8d97aa22eedc57642502a4f0c2235930fb6ccfdfc41b3edced17"
+ },
+ "egglog-14.0.0-cp314-cp314-manylinux_2_17_ppc64.manylinux2014_ppc64.whl": {
+  "metadata_sha256": "1bc378bf42b61b7b294e024a94e13d09e99ee1bfef6dee5544c11beb7840406f",
+  "requires_python": ">=3.12",
+  "sha256": "bedddbdfa9f540ad9882e893be25c73ebb3d0886a6a38b9a48db5ffcd1a0c1e3"
+ },
+ "egglog-14.0.0-cp314-cp314-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": {
+  "metadata_sha256": "1bc378bf42b61b7b294e024a94e13d09e99ee1bfef6dee5544c11beb7840406f",
+  "requires_python": ">=3.12",
+  "sha256": "1d173e24aec9a07b470e6a833fd797d2ae29f2494d0d14cb558d2339b78bf64c"
+ },
+ "egglog-14.0.0-cp314-cp314-win_amd64.whl": {
+  "metadata_sha256": "f20c27c778ad0a6249d9cf5ebade15749ec3e603d68fcc6361a059e1c84999cd",
+  "requires_python": ">=3.12",
+  "sha256": "95037998f7635fbe6f4db7ff61cca61ffd88c45939b5977841a134f0a67157a7"
+ },
+ "egglog-14.0.0-cp314-cp314t-macosx_10_12_x86_64.macosx_11_0_arm64.macosx_10_12_universal2.whl": {
+  "metadata_sha256": "1bc378bf42b61b7b294e024a94e13d09e99ee1bfef6dee5544c11beb7840406f",
+  "requires_python": ">=3.12",
+  "sha256": "a0c96d9c92eee52a7eb72eed5e2cde0a1da7e738209af39a7fb8305e51052c16"
+ },
+ "egglog-14.0.0-cp314-cp314t-manylinux_2_17_aarch64.manylinux2014_aarch64.whl": {
+  "metadata_sha256": "1bc378bf42b61b7b294e024a94e13d09e99ee1bfef6dee5544c11beb7840406f",
+  "requires_python": ">=3.12",
+  "sha256": "42022b1dcc93b27af64b3a3ae08531e20982511db07236b0ee3c5488c9193544"
+ },
+ "egglog-14.0.0-cp314-cp314t-manylinux_2_17_ppc64.manylinux2014_ppc64.whl": {
+  "metadata_sha256": "1bc378bf42b61b7b294e024a94e13d09e99ee1bfef6dee5544c11beb7840406f",
+  "requires_python": ">=3.12",
+  "sha256": "ec5d8ac54f11f469f3c730cbad29274f25164469cb0e4fc82522039924fd9331"
+ },
+ "egglog-14.0.0-cp314-cp314t-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": {
+  "metadata_sha256": "1bc378bf42b61b7b294e024a94e13d09e99ee1bfef6dee5544c11beb7840406f",
+  "requires_python": ">=3.12",
+  "sha256": "53c302807f738285fb82cc7428d74e91f2b9354c25843a9f14d6cc3b3938b5cd"
+ },
+ "egglog-14.0.0-cp314-cp314t-win_amd64.whl": {
+  "metadata_sha256": "f20c27c778ad0a6249d9cf5ebade15749ec3e603d68fcc6361a059e1c84999cd",
+  "requires_python": ">=3.12",
+  "sha256": "e913cb5713bd28da62316cff14dcab5ab5f04498a297d12c3e819020981c04fc"
+ },
+ "egglog-14.0.0.post1-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl": {
+  "metadata_sha256": "11054c5c5b96ad402f6ff8cadbc4b723d41c3120dc3aeccd44bd96f7dfa9a196",
+  "requires_python": ">=3.12",
+  "sha256": "dff9b6af6d0397eafd32403f1bb386f6518035bb85dc61a9854381a63851fbe2"
+ },
+ "egglog-14.0.0.post1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": {
+  "metadata_sha256": "11054c5c5b96ad402f6ff8cadbc4b723d41c3120dc3aeccd44bd96f7dfa9a196",
+  "requires_python": ">=3.12",
+  "sha256": "a5a121412a7a9c1d0ee702789656b5e771c436661f74c7622d786ac582e0917c"
+ },
+ "egglog-14.0.0.post1-cp313-cp313-manylinux_2_17_aarch64.manylinux2014_aarch64.whl": {
+  "metadata_sha256": "11054c5c5b96ad402f6ff8cadbc4b723d41c3120dc3aeccd44bd96f7dfa9a196",
+  "requires_python": ">=3.12",
+  "sha256": "aedfa75591fabb731a8aca94e184d0ddea512bcbcd36f692c2ea7cacaa006ffa"
+ },
+ "egglog-14.0.0.post1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": {
+  "metadata_sha256": "11054c5c5b96ad402f6ff8cadbc4b723d41c3120dc3aeccd44bd96f7dfa9a196",
+  "requires_python": ">=3.12",
+  "sha256": "0129dc25301b896a6cc382d4ef8373a986f8b381b95eba4df57cd93e582ca3a0"
+ },
+ "egglog-14.0.0.post1-cp314-cp314-manylinux_2_17_aarch64.manylinux2014_aarch64.whl": {
+  "metadata_sha256": "11054c5c5b96ad402f6ff8cadbc4b723d41c3120dc3aeccd44bd96f7dfa9a196",
+  "requires_python": ">=3.12",
+  "sha256": "088fc537cc89cb58f4271e8370c6e6cbb6e42e2c684386940159a42fa898b29c"
+ },
+ "egglog-14.0.0.post1-cp314-cp314-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": {
+  "metadata_sha256": "11054c5c5b96ad402f6ff8cadbc4b723d41c3120dc3aeccd44bd96f7dfa9a196",
+  "requires_python": ">=3.12",
+  "sha256": "89d51be6ba7307eb5d2532e2652d48ed942ab880d901e321f9922a9e708f1aeb"
+ },
+ "egglog-14.0.0.post1-cp314-cp314t-manylinux_2_17_aarch64.manylinux2014_aarch64.whl": {
+  "metadata_sha256": "11054c5c5b96ad402f6ff8cadbc4b723d41c3120dc3aeccd44bd96f7dfa9a196",
+  "requires_python": ">=3.12",
+  "sha256": "881b94d32154e7016cd40d601e20e7192891e679990cff81864f4916f0bc2053"
+ },
+ "egglog-14.0.0.post1-cp314-cp314t-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": {
+  "metadata_sha256": "11054c5c5b96ad402f6ff8cadbc4b723d41c3120dc3aeccd44bd96f7dfa9a196",
+  "requires_python": ">=3.12",
+  "sha256": "be9e500aa419ff44092c4beafb5e0bb04caacabcd366ce32feb0baf94c1e2683"
+ },
+ "egglog-14.0.0.post2-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl": {
+  "metadata_sha256": "8c6854970b57b71211fbaf44723bf1724d62323d8563fa6a5ab15586d26f1ba1",
+  "requires_python": ">=3.12",
+  "sha256": "40ddd2ea61399c326e6323d411b9ce62bad0fcb03d2d16e571bf652914b8a999"
+ },
+ "egglog-14.0.0.post2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": {
+  "metadata_sha256": "8c6854970b57b71211fbaf44723bf1724d62323d8563fa6a5ab15586d26f1ba1",
+  "requires_python": ">=3.12",
+  "sha256": "57398cbd3774a220d752bba0631a8b832c332919dc632aa3a13cca28d7525f96"
+ },
+ "egglog-14.0.0.post2-cp313-cp313-manylinux_2_17_aarch64.manylinux2014_aarch64.whl": {
+  "metadata_sha256": "8c6854970b57b71211fbaf44723bf1724d62323d8563fa6a5ab15586d26f1ba1",
+  "requires_python": ">=3.12",
+  "sha256": "05fd77bd7b9332f83e539f0f5f34f57d76e6d26696baf5637c5bcc3fa6f7f692"
+ },
+ "egglog-14.0.0.post2-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": {
+  "metadata_sha256": "8c6854970b57b71211fbaf44723bf1724d62323d8563fa6a5ab15586d26f1ba1",
+  "requires_python": ">=3.12",
+  "sha256": "f32c02ba7476672956cc9ccf4b62fd8dc817d916517b4ab8c54c28c6c38016ef"
+ },
+ "egglog-14.0.0.post2-cp314-cp314-manylinux_2_17_aarch64.manylinux2014_aarch64.whl": {
+  "metadata_sha256": "8c6854970b57b71211fbaf44723bf1724d62323d8563fa6a5ab15586d26f1ba1",
+  "requires_python": ">=3.12",
+  "sha256": "05f852036999c224c111ef394a0d566a9c8c334facc23ec5cee2a21c251b4923"
+ },
+ "egglog-14.0.0.post2-cp314-cp314-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": {
+  "metadata_sha256": "8c6854970b57b71211fbaf44723bf1724d62323d8563fa6a5ab15586d26f1ba1",
+  "requires_python": ">=3.12",
+  "sha256": "b7c29182d231f3d16c3081dd0b6584d1f6fae6b8c4a601c04e7db98a9a5369ff"
+ },
+ "egglog-14.0.0.post2-cp314-cp314t-manylinux_2_17_aarch64.manylinux2014_aarch64.whl": {
+  "metadata_sha256": "8c6854970b57b71211fbaf44723bf1724d62323d8563fa6a5ab15586d26f1ba1",
+  "requires_python": ">=3.12",
+  "sha256": "6410cc0db5a77d513d2a8d04dc10515d1688fb974712a224603657f51e34cd65"
+ },
+ "egglog-14.0.0.post2-cp314-cp314t-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": {
+  "metadata_sha256": "8c6854970b57b71211fbaf44723bf1724d62323d8563fa6a5ab15586d26f1ba1",
+  "requires_python": ">=3.12",
+  "sha256": "eb74461f04d9b79abbe2dd5918e1fcce81f31beeaedfd1c4fb5956544d336f85"
+ }
+}
