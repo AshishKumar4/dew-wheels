@@ -1,0 +1,44 @@
+name: Mirror wheels and publish simple index
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        group: ['0','1','2','3','4','5','6','7','8','9','a','b','c','d','e','f']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Upload by immutable digest and verify anonymous downloads
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GROUP: ${{ matrix.group }}
+        run: python3 mirror.py mirror-items.json "$GROUP"
+  pages:
+    needs: mirror
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - id: deploy
+        uses: actions/deploy-pages@v4
