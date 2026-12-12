@@ -7,8 +7,9 @@ GitHub's releases and Pages; nothing here writes anywhere but public/.
 
 ASSETS is a JSON-lines inventory of GitHub release assets ({"tag", "name", "digest": "sha256:<hex>", "url"}),
 written by `gh api` (`assets.sh`); a draft's assets, which have no public URL, are never linked. The index serves
-the fork's projects alone (`MANAGED`: the JAX fork's six, `STAGED`, and the Flax fork's flax), each page holding every
-file a project's page needs for first-index resolution: Dew's locks resolve each MANAGED project from the first index
+the projects Dew builds a file of alone (`MANAGED`: the JAX fork's six, `STAGED`, and every other project a file of
+which Dew's locks pin and PyPI does not hold), each page holding every file a project's page needs for first-index
+resolution: Dew's locks resolve each MANAGED project from the first index
 that lists it, and every other project from where they always have, which this index never lists.
 
 A pinned file is found by what its lock says of it, whole (`pinned_files`): its project and version, as the file's own
@@ -37,9 +38,12 @@ from pathlib import Path
 PUBLIC = Path(__file__).resolve().parent / "public"
 STAGED = ("jax", "jaxlib", "jax-cuda12-plugin", "jax-cuda12-pjrt", "jax-cuda13-plugin", "jax-cuda13-pjrt")
 """patch_stack.py's STAGED: the JAX fork's projects."""
-MANAGED = (*STAGED, "flax")
-"""Every project this index serves: the JAX fork's, and the Flax fork's (AshishKumar4/flax), with upstream's files of
-it that Dew's locks pin."""
+MANAGED = (*STAGED, "dew-cutlass-cu12", "dew-cutlass-cu13", "egglog", "fasttext-numpy2-wheel", "flax", "qwix", "tokamax")
+"""Every project this index serves: the JAX fork's, and each other one a file of which Dew's locks pin that PyPI does
+not hold, or did (a fork's build: AshishKumar4/flax's flax, AshishKumar4/egglog-python's egglog; Dew's own:
+dew-cutlass's earlier releases; or a build of a released version for a platform PyPI has none of:
+fasttext-numpy2-wheel's), with upstream's files of it that Dew's locks pin. A project PyPI holds every file of
+(dew-flash-attn) is not listed: Dew's locks resolve it from PyPI."""
 PAGE = ('<!DOCTYPE html>\n<html><head><meta name="pypi:repository-version" content="1.1">'
         "<title>{title}</title></head>\n<body><h1>{title}</h1>\n{body}</body></html>\n")
 """patch_stack.py's PAGE: PEP 503's simple API at PEP 629's repository version 1.1."""
