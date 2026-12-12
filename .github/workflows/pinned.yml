@@ -1,8 +1,10 @@
-# What Dew's main pins of the fork's releases, listed in the index as main comes to pin them: the land queue asks
+# What Dew's main pins of the forks' releases, listed in the index as main comes to pin them: the land queue asks
 # this workflow for each main whose locks changed (dew-ops queue/land_queue.py `indexed_pins`), nothing polling.
-# It reads that main's locks from Dew's public mirror, lists each pinned file of the fork's projects that public/simple/
-# lacks at its GitHub release asset and sha256 (index.py `pinned`), commits the pages and publishes them (pages.yml).
-# It writes nothing but this repository and its Pages; a pinned file no published release holds fails the run, named.
+# Only a commit Dew's public main holds is read (a candidate's is refused); its locks are read at that commit; each
+# pinned file of the forks' projects that public/simple/ lacks is listed at its published release asset, or PyPI's
+# record, by its project, version and sha256 (index.py `pinned`), committed onto main as it is then, and the pages
+# published (pages.yml), on every run that indexed: a run after a failed publish publishes the tree it finds. It writes
+# nothing but this repository and its Pages; a pin no published file holds fails the run, named.
 name: Index pinned releases
 on:
   workflow_dispatch:
@@ -17,32 +19,37 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-    outputs:
-      changed: ${{ steps.pages.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
-      - id: pages
-        env:
+        with:
+          ref: main
+      - env:
           GH_TOKEN: ${{ github.token }}
           MAIN: ${{ inputs.main }}
         run: |
           set -euo pipefail
           [[ "$MAIN" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::main: a commit's 40 hex"; exit 1; }
-          mkdir -p locks
+          # Landed: Dew's public main holds the commit (it is main, or main is ahead of it).
+          status=$(gh api "repos/AshishKumar4/dew/compare/$MAIN...main" --jq .status)
+          [[ "$status" == identical || "$status" == ahead ]] || {
+            echo "::error::$MAIN is not on Dew's public main ($status)"; exit 1; }
+          mkdir -p ../locks
           for lock in cpu cuda12 cuda13 site; do
-            curl -fsSL "https://raw.githubusercontent.com/AshishKumar4/dew/$MAIN/locks/$lock.txt" -o "locks/$lock.txt"
+            curl -fsSL "https://raw.githubusercontent.com/AshishKumar4/dew/$MAIN/locks/$lock.txt" -o "../locks/$lock.txt"
           done
-          ./assets.sh > assets.jsonl
-          python3 index.py pinned assets.jsonl locks/*.txt
-          rm -rf locks assets.jsonl
-          if git diff --quiet -- public; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          ./assets.sh > ../assets.jsonl
           git config user.name "dew-wheel-index" && git config user.email "dew-wheel-index@users.noreply.github.com"
-          git add public && git commit -q -m "index: Dew main ${MAIN::12}'s pinned files"
-          git push -q origin HEAD:main
-          echo "changed=true" >> "$GITHUB_OUTPUT"
+          # Onto main as it is when pushed: a push another run beat is regenerated on its main, at most three times.
+          for attempt in 1 2 3; do
+            python3 index.py pinned ../assets.jsonl ../locks/*.txt
+            git diff --quiet -- public && exit 0
+            git add public && git commit -q -m "index: Dew main ${MAIN::12}'s pinned files"
+            git push -q origin HEAD:main && exit 0
+            git fetch -q origin main && git reset -q --hard origin/main
+          done
+          echo "::error::main moved under three pushes"; exit 1
   pages:
     needs: index
-    if: needs.index.outputs.changed == 'true'
     permissions:
       contents: read
       pages: write

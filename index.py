@@ -1,23 +1,31 @@
-"""A fork release's staging index as static pages on GitHub Pages (row 16072): public/staging/<version>/<digest>/simple/,
-PEP 503 pages whose every file is a GitHub release asset, or an upstream release's PyPI file, linked at its own sha256.
-No storage service but GitHub's releases and Pages; nothing here writes anywhere but public/staging/.
+"""Dew's package index as static pages on GitHub Pages (rows 15572, 16072): PEP 503 pages whose every file is a
+published GitHub release asset, or an upstream release's PyPI file, linked at its own sha256. No storage service but
+GitHub's releases and Pages; nothing here writes anywhere but public/.
 
-    python3 index.py stage VERSION ASSETS --release TAG... [--upstream flax==0.12.10 ...]
+    python3 index.py stage VERSION ASSETS --locks LOCK... --release TAG... [--upstream flax==0.12.10 ...]
+    python3 index.py pinned ASSETS LOCK...
 
 ASSETS is a JSON-lines inventory of GitHub release assets ({"tag", "name", "digest": "sha256:<hex>", "url"}),
-written by `gh api` (`assets.sh`).
+written by `gh api` (`assets.sh`); a draft's assets, which have no public URL, are never linked. The index serves
+the fork's projects alone (`MANAGED`: the JAX fork's six, `STAGED`, and the Flax fork's flax), each page holding every
+file a project's page needs for first-index resolution: Dew's locks resolve each MANAGED project from the first index
+that lists it, and every other project from where they always have, which this index never lists.
 
-The pages are laid out as patch-stack's `staging` job lays out a release's (dew/patch_stack.py `staged`): the fork's
-staged projects (STAGED), each with every file public/simple/ lists of it and each wheel of the given releases, linked
-at GitHub's sha256 with its PEP 658 core metadata where the release holds FILE.metadata beside it; plus each project
-the releases hold beyond STAGED (flax), its released wheels and sdists, and each `--upstream` release's PyPI files at
-PyPI's own sha256, so a lock resolving that project from the staging index alone still finds the upstream release
-earlier locks pin. Every other project resolves from the index a lock names beside it. `<digest>` names the pages'
-content, so a page is never rewritten under a path a lock names (one there with other bytes is refused)."""
+A pinned file is found by what its lock says of it, whole (`pinned_files`): its project and version, as the file's own
+name states them, and its sha256, at a published release asset of that project; an upstream file of Flax's at PyPI's
+own record of that version. A pin no such file holds is named and refused, and so is a pinned version with no hash.
+
+`stage` writes release VERSION's staging index, as patch-stack's `staging` job laid one out, at
+public/staging/<version>/<digest>/simple/: each MANAGED project with every file the given locks pin of it (every
+platform's, so a lock of the new release still resolves each platform the release does not build yet) and each wheel
+(and, beyond STAGED, sdist) of the given releases, and each `--upstream` release's PyPI files. `<digest>` names the
+pages' content, so a page is never rewritten under a path a lock names. `pinned` lists in public/simple/ each file
+Dew's main's locks pin of a MANAGED project that its page lacks; nothing is ever removed."""
 
 from __future__ import annotations
 
 import argparse
+import functools
 import hashlib
 import html
 import json
@@ -28,14 +36,28 @@ from pathlib import Path
 
 PUBLIC = Path(__file__).resolve().parent / "public"
 STAGED = ("jax", "jaxlib", "jax-cuda12-plugin", "jax-cuda12-pjrt", "jax-cuda13-plugin", "jax-cuda13-pjrt")
-"""patch_stack.py's STAGED: the projects a fork release stages before an index lists them."""
+"""patch_stack.py's STAGED: the JAX fork's projects."""
+MANAGED = (*STAGED, "flax")
+"""Every project this index serves: the JAX fork's, and the Flax fork's (AshishKumar4/flax), with upstream's files of
+it that Dew's locks pin."""
 PAGE = ('<!DOCTYPE html>\n<html><head><meta name="pypi:repository-version" content="1.1">'
         "<title>{title}</title></head>\n<body><h1>{title}</h1>\n{body}</body></html>\n")
 """patch_stack.py's PAGE: PEP 503's simple API at PEP 629's repository version 1.1."""
+SDIST = re.compile(r"([A-Za-z0-9_.]+)-(\d[A-Za-z0-9_.!+]*)\.tar\.gz")
 
 
 def canonical(name: str) -> str:
     return re.sub(r"[-_.]+", "-", name).lower()
+
+
+def named(filename: str) -> tuple[str, str] | None:
+    """The project and version a distribution's file name states (a wheel's or an sdist's), PEP 503-normalized."""
+    if filename.endswith(".whl"):
+        project, version, *_ = filename.split("-")
+        return canonical(project), version
+    if found := SDIST.fullmatch(filename):
+        return canonical(found.group(1)), found.group(2)
+    return None
 
 
 def link(url: str, digest: str, name: str, requires: str | None = None, metadata: str | None = None) -> str:
@@ -46,64 +68,95 @@ def link(url: str, digest: str, name: str, requires: str | None = None, metadata
             + f">{name}</a><br>\n")
 
 
-def upstream(requirement: str) -> tuple[str, list[str]]:
-    """PyPI's files of `requirement` (NAME==VERSION), each at PyPI's own URL and sha256."""
-    name, _, version = requirement.partition("==")
-    request = urllib.request.Request(f"https://pypi.org/pypi/{name}/{version}/json",
+@functools.cache
+def pypi(project: str, version: str) -> tuple[dict, ...]:
+    """PyPI's files of `project` `version`, each {filename, url, digests, requires_python}."""
+    request = urllib.request.Request(f"https://pypi.org/pypi/{project}/{version}/json",
                                      headers={"User-Agent": "dew-wheel-index/1"})
     with urllib.request.urlopen(request, timeout=120) as response:
-        release = json.load(response)
-    if not release["urls"]:
-        raise SystemExit(f"PyPI holds no file of {requirement}")
-    return canonical(name), [link(each["url"], each["digests"]["sha256"], each["filename"], each.get("requires_python"))
-                             for each in sorted(release["urls"], key=lambda each: each["filename"])]
+        return tuple(json.load(response)["urls"])
 
 
-def released(chosen: list[dict]) -> tuple[dict[str, list[str]], dict[str, set[str]]]:
-    """The releases' wheels (and, beyond STAGED, sdists) by project, each linked at GitHub's sha256."""
-    beside = {asset["name"].removesuffix(".metadata"): asset for asset in chosen if asset["name"].endswith(".metadata")}
-    pages: dict[str, list[str]] = {}
-    names: dict[str, set[str]] = {}
-    for asset in sorted(chosen, key=lambda found: found["name"]):
-        name = asset["name"]
-        sdist = re.fullmatch(r"([A-Za-z0-9_.]+)-\d[A-Za-z0-9_.!+]*\.tar\.gz", name)
-        project = canonical(name.split("-", 1)[0] if name.endswith(".whl") else sdist.group(1) if sdist else name)
-        # Wheels, and sdists of a project beyond STAGED; a release's other files (its debug archives) are no package.
-        if not (name.endswith(".whl") or (sdist and project not in STAGED)):
+def published(assets: Path) -> list[dict]:
+    """The inventory's assets of published releases, each with a sha256 GitHub states."""
+    return [asset for asset in map(json.loads, assets.read_text().splitlines())
+            if "/releases/download/untagged-" not in asset["url"]
+            and (asset.get("digest") or "").startswith("sha256:")]
+
+
+def asset_link(asset: dict, inventory: list[dict]) -> str:
+    """`asset` linked at GitHub's sha256, with its core metadata where its release holds FILE.metadata beside it."""
+    beside = next((each for each in inventory if each["url"] == asset["url"] + ".metadata"), None)
+    return link(asset["url"], asset["digest"].removeprefix("sha256:"), asset["name"],
+                metadata=beside["digest"].removeprefix("sha256:") if beside else None)
+
+
+def pins(locks: list[str]) -> dict[tuple[str, str], set[str]]:
+    """What `uv pip compile --generate-hashes` locks pin: each project and version with every file's sha256."""
+    found: dict[tuple[str, str], set[str]] = {}
+    key = None
+    for line in "\n".join(locks).splitlines():
+        if pinned := re.match(r"([A-Za-z0-9_.-]+)==([^\s;\\]+)", line):
+            key = (canonical(pinned.group(1)), pinned.group(2))
+            found.setdefault(key, set())
+        elif not line.startswith(" "):
+            key = None
+        if key and (hashed := re.search(r"--hash=sha256:([0-9a-f]{64})", line)):
+            found[key].add(hashed.group(1))
+    return found
+
+
+def pinned_files(locks: list[str], inventory: list[dict]) -> tuple[dict[str, dict[str, str]], list[str]]:
+    """Each file the locks pin of a MANAGED project, by project and file name, its link; and why a pin is held by no
+    file: one whose sha256 no published release asset of that project and version holds (nor, for an upstream file of
+    a project beyond STAGED, PyPI's record of that version), and a pinned version with no hash."""
+    by_digest: dict[str, list[dict]] = {}
+    for asset in inventory:
+        by_digest.setdefault(asset["digest"].removeprefix("sha256:"), []).append(asset)
+    files: dict[str, dict[str, str]] = {}
+    problems = []
+    for (project, version), digests in sorted(pins(locks).items()):
+        if project not in MANAGED:
             continue
-        if not (asset.get("digest") or "").startswith("sha256:"):
-            raise SystemExit(f"{name}: GitHub states no sha256 of it, so no page can name its digest")
-        metadata = beside.get(name)
-        pages.setdefault(project, []).append(link(
-            asset["url"], asset["digest"].removeprefix("sha256:"), name,
-            metadata=metadata["digest"].removeprefix("sha256:")
-            if metadata and metadata["url"] == asset["url"] + ".metadata" else None))
-        names.setdefault(project, set()).add(name)
-    return pages, names
+        if not digests:
+            problems.append(f"{project}=={version}: pinned with no hash")
+        for digest in sorted(digests):
+            asset = next((each for each in by_digest.get(digest, []) if named(each["name"]) == (project, version)),
+                         None)
+            if asset is not None:
+                files.setdefault(project, {})[asset["name"]] = asset_link(asset, inventory)
+                continue
+            upstream = next((each for each in (pypi(project, version) if project not in STAGED else ())
+                             if each["digests"]["sha256"] == digest), None)
+            if upstream is not None:
+                files.setdefault(project, {})[upstream["filename"]] = link(
+                    upstream["url"], digest, upstream["filename"], upstream.get("requires_python"))
+                continue
+            problems.append(f"{project}=={version}: no published release holds its pinned file {digest}")
+    return files, problems
 
 
-def stage(version: str, assets: Path, releases: list[str], upstreams: list[str]) -> int:
-    inventory = [json.loads(line) for line in assets.read_text().splitlines()]
+def stage(version: str, assets: Path, locks: list[Path], releases: list[str], upstreams: list[str]) -> int:
+    inventory = published(assets)
     chosen = [asset for asset in inventory if asset["tag"] in releases]
     if missing := set(releases) - {asset["tag"] for asset in chosen}:
-        raise SystemExit(f"no asset of {sorted(missing)} in {assets}")
-    if any("/releases/download/untagged-" in asset["url"] for asset in chosen):
-        raise SystemExit("a draft release's assets have no public URL: publish it first")
-    pages, names = released(chosen)
-    # Each staged project's files as public/simple/ lists them, but the releases' own.
-    for project in STAGED:
-        listed = PUBLIC / "simple" / project / "index.html"
-        if listed.is_file():
-            pages.setdefault(project, [])[:0] = [
-                found.group(0) for found in re.finditer(r"<a [^>]*>([^<]+)</a>[^\n]*\n", listed.read_text())
-                if found.group(1) not in names.get(project, set())]
+        raise SystemExit(f"no published asset of {sorted(missing)} in {assets}")
+    files, problems = pinned_files([lock.read_text() for lock in locks], inventory)
+    for asset in chosen:
+        found = named(asset["name"])
+        if found and found[0] in MANAGED and (asset["name"].endswith(".whl") or found[0] not in STAGED):
+            files.setdefault(found[0], {})[asset["name"]] = asset_link(asset, inventory)
     for requirement in upstreams:
-        project, links = upstream(requirement)
-        pages.setdefault(project, [])[:0] = links
-    rendered = {project: PAGE.format(title=f"Links for {project}", body="".join(links))
-                for project, links in sorted(pages.items())}
+        project, _, wanted = requirement.partition("==")
+        for each in pypi(canonical(project), wanted):
+            files.setdefault(canonical(project), {})[each["filename"]] = link(
+                each["url"], each["digests"]["sha256"], each["filename"], each.get("requires_python"))
+    if problems:
+        raise SystemExit("\n".join(problems))
+    rendered = {project: PAGE.format(title=f"Links for {project}", body="".join(links[name] for name in sorted(links)))
+                for project, links in sorted(files.items())}
     rendered[""] = PAGE.format(title="Simple index",
-                               body="".join(f'<a href="{name}/">{name}</a><br>\n' for name in sorted(pages)))
+                               body="".join(f'<a href="{name}/">{name}</a><br>\n' for name in sorted(files)))
     digest = hashlib.sha256("".join(f"{name}\0{page}\0" for name, page in sorted(rendered.items())).encode())
     prefix = f"staging/{version}/{digest.hexdigest()[:16]}/simple/"
     for project, page in rendered.items():
@@ -116,62 +169,29 @@ def stage(version: str, assets: Path, releases: list[str], upstreams: list[str])
     return 0
 
 
-def pins(locks: list[str]) -> dict[str, set[str]]:
-    """What `uv pip compile --generate-hashes` locks pin, by project: each pinned file's sha256."""
-    found: dict[str, set[str]] = {}
-    project = None
-    for line in "\n".join(locks).splitlines():
-        if pinned := re.match(r"([A-Za-z0-9_.-]+)==\S+", line):
-            project = canonical(pinned.group(1))
-        elif not line.startswith(" "):
-            project = None
-        if project and (hashed := re.search(r"--hash=sha256:([0-9a-f]{64})", line)):
-            found.setdefault(project, set()).add(hashed.group(1))
-    return found
-
-
 def pinned(assets: Path, locks: list[Path]) -> int:
-    """Each file of the fork's projects (STAGED) Dew's `locks` pin that public/simple/ does not list yet, listed
-    there at its GitHub release asset and sha256, with its core metadata where the release holds it beside it; a
-    project new to the index given its page and the root's link. Nothing is ever removed. Exit 1 naming each pinned
-    file no published release holds at its sha256."""
-    # A draft release's assets have no public URL: none is listed.
-    inventory = [asset for asset in map(json.loads, assets.read_text().splitlines())
-                 if "/releases/download/untagged-" not in asset["url"]]
-    by_digest = {asset["digest"].removeprefix("sha256:"): asset for asset in inventory
-                 if (asset.get("digest") or "").startswith("sha256:")}
-    problems, added = [], 0
-    for project, digests in sorted(pins([lock.read_text() for lock in locks]).items()):
-        # The fork's projects alone: any other resolves from where it always has, which this index never shadows.
-        if project not in STAGED:
-            continue
+    inventory = published(assets)
+    files, problems = pinned_files([lock.read_text() for lock in locks], inventory)
+    if problems:
+        print("\n".join(problems), file=sys.stderr)
+        return 1
+    added = 0
+    for project, links in sorted(files.items()):
         page = PUBLIC / "simple" / project / "index.html"
         text = page.read_text() if page.is_file() else PAGE.format(title=f"Links for {project}", body="")
-        new = []
-        for digest in sorted(digests):
-            if f"#sha256={digest}" in text:
-                continue
-            asset = by_digest.get(digest)
-            if asset is None:
-                problems.append(f"{project}: no release holds its pinned file of sha256 {digest}")
-                continue
-            metadata = next((each for each in inventory if each["url"] == asset["url"] + ".metadata"), None)
-            new.append(link(asset["url"], digest, asset["name"],
-                            metadata=metadata["digest"].removeprefix("sha256:") if metadata and (
-                                metadata.get("digest") or "").startswith("sha256:") else None))
-        if new:
-            page.parent.mkdir(parents=True, exist_ok=True)
-            page.write_text(text.replace("</body>", "".join(new) + "</body>", 1))
-            added += len(new)
-            root = PUBLIC / "simple" / "index.html"
-            if f'<a href="{project}/">' not in root.read_text():
-                listed = sorted({*re.findall(r'<a href="([^"/]+)/">', root.read_text()), project})
-                root.write_text(PAGE.format(title="Simple index",
-                                            body="".join(f'<a href="{name}/">{name}</a><br>\n' for name in listed)))
-    for problem in problems:
-        print(problem, file=sys.stderr)
+        new = [anchor for name, anchor in sorted(links.items()) if f">{name}</a>" not in text]
+        if not new:
+            continue
+        page.parent.mkdir(parents=True, exist_ok=True)
+        page.write_text(text.replace("</body>", "".join(new) + "</body>", 1))
+        added += len(new)
+        root = PUBLIC / "simple" / "index.html"
+        listed = set(re.findall(r'<a href="([^"/]+)/">', root.read_text()))
+        if project not in listed:
+            root.write_text(PAGE.format(title="Simple index", body="".join(
+                f'<a href="{name}/">{name}</a><br>\n' for name in sorted({*listed, project}))))
     print(f"{added} pinned file(s) listed")
-    return 1 if problems else 0
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -180,6 +200,7 @@ def main(argv: list[str] | None = None) -> int:
     staging = commands.add_parser("stage")
     staging.add_argument("version")
     staging.add_argument("assets", type=Path)
+    staging.add_argument("--locks", type=Path, nargs="+", required=True)
     staging.add_argument("--release", action="append", required=True)
     staging.add_argument("--upstream", action="append", default=[])
     pinning = commands.add_parser("pinned")
@@ -188,7 +209,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.command == "pinned":
         return pinned(args.assets, args.locks)
-    return stage(args.version, args.assets, args.release, args.upstream)
+    return stage(args.version, args.assets, args.locks, args.release, args.upstream)
 
 
 if __name__ == "__main__":
