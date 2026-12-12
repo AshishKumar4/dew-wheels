@@ -78,17 +78,31 @@ def pypi(project: str, version: str) -> tuple[dict, ...]:
 
 
 def published(assets: Path) -> list[dict]:
-    """The inventory's assets of published releases, each with a sha256 GitHub states."""
+    """The inventory's assets of published releases (a draft's have no public URL), hashed or not: a selected file
+    GitHub states no sha256 of is refused where it is selected, never dropped unseen."""
     return [asset for asset in map(json.loads, assets.read_text().splitlines())
-            if "/releases/download/untagged-" not in asset["url"]
-            and (asset.get("digest") or "").startswith("sha256:")]
+            if "/releases/download/untagged-" not in asset["url"]]
+
+
+def hashed(asset: dict) -> str | None:
+    """The sha256 GitHub states of `asset`, if any."""
+    digest = asset.get("digest") or ""
+    return digest.removeprefix("sha256:") if re.fullmatch(r"sha256:[0-9a-f]{64}", digest) else None
+
+
+def placed(files: dict[str, dict[str, tuple[str, str]]], project: str, name: str, digest: str, anchor: str) -> None:
+    """`anchor`, file `name` of `project` at `digest`, on its page: the one owner of a page's files, which refuses one
+    name at two digests (a stale link never survives beside its file's true sha256)."""
+    held = files.setdefault(project, {}).get(name)
+    if held is not None and held[0] != digest:
+        raise SystemExit(f"{project}: {name} at two sha256s, {held[0]} and {digest}")
+    files[project][name] = (digest, anchor)
 
 
 def asset_link(asset: dict, inventory: list[dict]) -> str:
     """`asset` linked at GitHub's sha256, with its core metadata where its release holds FILE.metadata beside it."""
     beside = next((each for each in inventory if each["url"] == asset["url"] + ".metadata"), None)
-    return link(asset["url"], asset["digest"].removeprefix("sha256:"), asset["name"],
-                metadata=beside["digest"].removeprefix("sha256:") if beside else None)
+    return link(asset["url"], hashed(asset), asset["name"], metadata=hashed(beside) if beside else None)
 
 
 def pins(locks: list[str]) -> dict[tuple[str, str], set[str]]:
@@ -112,8 +126,9 @@ def pinned_files(locks: list[str], inventory: list[dict]) -> tuple[dict[str, dic
     a project beyond STAGED, PyPI's record of that version), and a pinned version with no hash."""
     by_digest: dict[str, list[dict]] = {}
     for asset in inventory:
-        by_digest.setdefault(asset["digest"].removeprefix("sha256:"), []).append(asset)
-    files: dict[str, dict[str, str]] = {}
+        if (digest := hashed(asset)) is not None:
+            by_digest.setdefault(digest, []).append(asset)
+    files: dict[str, dict[str, tuple[str, str]]] = {}
     problems = []
     for (project, version), digests in sorted(pins(locks).items()):
         if project not in MANAGED:
@@ -124,13 +139,13 @@ def pinned_files(locks: list[str], inventory: list[dict]) -> tuple[dict[str, dic
             asset = next((each for each in by_digest.get(digest, []) if named(each["name"]) == (project, version)),
                          None)
             if asset is not None:
-                files.setdefault(project, {})[asset["name"]] = asset_link(asset, inventory)
+                placed(files, project, asset["name"], digest, asset_link(asset, inventory))
                 continue
             upstream = next((each for each in (pypi(project, version) if project not in STAGED else ())
                              if each["digests"]["sha256"] == digest), None)
             if upstream is not None:
-                files.setdefault(project, {})[upstream["filename"]] = link(
-                    upstream["url"], digest, upstream["filename"], upstream.get("requires_python"))
+                placed(files, project, upstream["filename"], digest,
+                       link(upstream["url"], digest, upstream["filename"], upstream.get("requires_python")))
                 continue
             problems.append(f"{project}=={version}: no published release holds its pinned file {digest}")
     return files, problems
@@ -145,15 +160,18 @@ def stage(version: str, assets: Path, locks: list[Path], releases: list[str], up
     for asset in chosen:
         found = named(asset["name"])
         if found and found[0] in MANAGED and (asset["name"].endswith(".whl") or found[0] not in STAGED):
-            files.setdefault(found[0], {})[asset["name"]] = asset_link(asset, inventory)
+            if hashed(asset) is None:
+                problems.append(f"{asset['tag']}: GitHub states no sha256 of {asset['name']}")
+                continue
+            placed(files, found[0], asset["name"], hashed(asset), asset_link(asset, inventory))
     for requirement in upstreams:
         project, _, wanted = requirement.partition("==")
         for each in pypi(canonical(project), wanted):
-            files.setdefault(canonical(project), {})[each["filename"]] = link(
-                each["url"], each["digests"]["sha256"], each["filename"], each.get("requires_python"))
+            placed(files, canonical(project), each["filename"], each["digests"]["sha256"],
+                   link(each["url"], each["digests"]["sha256"], each["filename"], each.get("requires_python")))
     if problems:
         raise SystemExit("\n".join(problems))
-    rendered = {project: PAGE.format(title=f"Links for {project}", body="".join(links[name] for name in sorted(links)))
+    rendered = {project: PAGE.format(title=f"Links for {project}", body="".join(links[name][1] for name in sorted(links)))
                 for project, links in sorted(files.items())}
     rendered[""] = PAGE.format(title="Simple index",
                                body="".join(f'<a href="{name}/">{name}</a><br>\n' for name in sorted(files)))
@@ -179,7 +197,11 @@ def pinned(assets: Path, locks: list[Path]) -> int:
     for project, links in sorted(files.items()):
         page = PUBLIC / "simple" / project / "index.html"
         text = page.read_text() if page.is_file() else PAGE.format(title=f"Links for {project}", body="")
-        new = [anchor for name, anchor in sorted(links.items()) if f">{name}</a>" not in text]
+        listed_at = dict((name, digest) for digest, name in re.findall(r'#sha256=([0-9a-f]{64})"[^>]*>([^<]+)</a>', text))
+        if clash := [name for name, (digest, _) in links.items() if listed_at.get(name, digest) != digest]:
+            print(f"{project}: {', '.join(clash)} listed at another sha256 than its pin", file=sys.stderr)
+            return 1
+        new = [anchor for name, (_, anchor) in sorted(links.items()) if name not in listed_at]
         if not new:
             continue
         page.parent.mkdir(parents=True, exist_ok=True)
