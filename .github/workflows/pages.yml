@@ -1,6 +1,5 @@
 # The index's pages as main holds them, published to GitHub Pages: every link in them is a GitHub release asset at its
-# own sha256 (index.py), so publishing copies no file and reads no other storage. mirror.yml's copy of files from the
-# former origin is not run here.
+# own sha256 (index.py), so publishing copies no file and reads no other storage.
 name: Publish simple index
 on:
   workflow_dispatch:

@@ -1,5 +1,10 @@
 # Dew wheel index
 
-The static PEP 503 index is in `public/simple/`; versioned staging indexes are in `public/staging/`. Each wheel link includes its SHA-256. The index reuses the original GitHub release asset when its size and SHA-256 match the former index. `mirror-items.json` lists only files that need a new release asset.
+The static PEP 503 index is in `public/simple/`; versioned staging indexes are in `public/staging/`. Every link is a
+published GitHub release asset, or an upstream release's PyPI file, at its own SHA-256 (`index.py`). GitHub Pages
+publishes it (`pages.yml`), and https://pypi.dewml.dev serves it, a Cloudflare Worker in front of Pages.
 
-The mirror workflow fetches those files directly from the old origin, verifies their bytes before upload, refuses to overwrite a different release asset, and reads each asset back anonymously before publishing Pages. Point the production domain at Pages only after clean installations with Dew’s real locks succeed.
+`pinned.yml` lists the files each Dew main's locks pin of the projects Dew builds a file of (`index.py`'s `MANAGED`);
+`index.py stage` writes a release's staging index. The files the former origin served were carried here as release
+assets (`verified-sources.json`: each former key, its size and SHA-256, and the asset that holds it), and every file it
+listed is listed here or held by PyPI.
