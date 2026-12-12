@@ -1,0 +1,33 @@
+# The index's pages as main holds them, published to GitHub Pages: every link in them is a GitHub release asset at its
+# own sha256 (index.py), so publishing copies no file and reads no other storage. mirror.yml's copy of files from the
+# former origin is not run here.
+name: Publish simple index
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['public/**']
+permissions: {}
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - id: deploy
+        uses: actions/deploy-pages@v4
