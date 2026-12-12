@@ -116,6 +116,64 @@ def stage(version: str, assets: Path, releases: list[str], upstreams: list[str])
     return 0
 
 
+def pins(locks: list[str]) -> dict[str, set[str]]:
+    """What `uv pip compile --generate-hashes` locks pin, by project: each pinned file's sha256."""
+    found: dict[str, set[str]] = {}
+    project = None
+    for line in "\n".join(locks).splitlines():
+        if pinned := re.match(r"([A-Za-z0-9_.-]+)==\S+", line):
+            project = canonical(pinned.group(1))
+        elif not line.startswith(" "):
+            project = None
+        if project and (hashed := re.search(r"--hash=sha256:([0-9a-f]{64})", line)):
+            found.setdefault(project, set()).add(hashed.group(1))
+    return found
+
+
+def pinned(assets: Path, locks: list[Path]) -> int:
+    """Each file of the fork's projects (STAGED) Dew's `locks` pin that public/simple/ does not list yet, listed
+    there at its GitHub release asset and sha256, with its core metadata where the release holds it beside it; a
+    project new to the index given its page and the root's link. Nothing is ever removed. Exit 1 naming each pinned
+    file no published release holds at its sha256."""
+    # A draft release's assets have no public URL: none is listed.
+    inventory = [asset for asset in map(json.loads, assets.read_text().splitlines())
+                 if "/releases/download/untagged-" not in asset["url"]]
+    by_digest = {asset["digest"].removeprefix("sha256:"): asset for asset in inventory
+                 if (asset.get("digest") or "").startswith("sha256:")}
+    problems, added = [], 0
+    for project, digests in sorted(pins([lock.read_text() for lock in locks]).items()):
+        # The fork's projects alone: any other resolves from where it always has, which this index never shadows.
+        if project not in STAGED:
+            continue
+        page = PUBLIC / "simple" / project / "index.html"
+        text = page.read_text() if page.is_file() else PAGE.format(title=f"Links for {project}", body="")
+        new = []
+        for digest in sorted(digests):
+            if f"#sha256={digest}" in text:
+                continue
+            asset = by_digest.get(digest)
+            if asset is None:
+                problems.append(f"{project}: no release holds its pinned file of sha256 {digest}")
+                continue
+            metadata = next((each for each in inventory if each["url"] == asset["url"] + ".metadata"), None)
+            new.append(link(asset["url"], digest, asset["name"],
+                            metadata=metadata["digest"].removeprefix("sha256:") if metadata and (
+                                metadata.get("digest") or "").startswith("sha256:") else None))
+        if new:
+            page.parent.mkdir(parents=True, exist_ok=True)
+            page.write_text(text.replace("</body>", "".join(new) + "</body>", 1))
+            added += len(new)
+            root = PUBLIC / "simple" / "index.html"
+            if f'<a href="{project}/">' not in root.read_text():
+                listed = sorted({*re.findall(r'<a href="([^"/]+)/">', root.read_text()), project})
+                root.write_text(PAGE.format(title="Simple index",
+                                            body="".join(f'<a href="{name}/">{name}</a><br>\n' for name in listed)))
+    for problem in problems:
+        print(problem, file=sys.stderr)
+    print(f"{added} pinned file(s) listed")
+    return 1 if problems else 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="index.py", description=__doc__.split("\n\n")[0])
     commands = parser.add_subparsers(dest="command", required=True)
@@ -124,7 +182,12 @@ def main(argv: list[str] | None = None) -> int:
     staging.add_argument("assets", type=Path)
     staging.add_argument("--release", action="append", required=True)
     staging.add_argument("--upstream", action="append", default=[])
+    pinning = commands.add_parser("pinned")
+    pinning.add_argument("assets", type=Path)
+    pinning.add_argument("locks", type=Path, nargs="+")
     args = parser.parse_args(argv)
+    if args.command == "pinned":
+        return pinned(args.assets, args.locks)
     return stage(args.version, args.assets, args.release, args.upstream)
 
 

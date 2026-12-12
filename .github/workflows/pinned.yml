@@ -1,0 +1,50 @@
+# What Dew's main pins of the fork's releases, listed in the index as main comes to pin them: the land queue asks
+# this workflow for each main whose locks changed (dew-ops queue/land_queue.py `indexed_pins`), nothing polling.
+# It reads that main's locks from Dew's public mirror, lists each pinned file of the fork's projects that public/simple/
+# lacks at its GitHub release asset and sha256 (index.py `pinned`), commits the pages and publishes them (pages.yml).
+# It writes nothing but this repository and its Pages; a pinned file no published release holds fails the run, named.
+name: Index pinned releases
+on:
+  workflow_dispatch:
+    inputs:
+      main: {description: "Dew main commit whose locks are indexed (40 hex)", required: true, type: string}
+permissions: {}
+concurrency:
+  group: index
+  cancel-in-progress: false
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.pages.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MAIN: ${{ inputs.main }}
+        run: |
+          set -euo pipefail
+          [[ "$MAIN" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::main: a commit's 40 hex"; exit 1; }
+          mkdir -p locks
+          for lock in cpu cuda12 cuda13 site; do
+            curl -fsSL "https://raw.githubusercontent.com/AshishKumar4/dew/$MAIN/locks/$lock.txt" -o "locks/$lock.txt"
+          done
+          ./assets.sh > assets.jsonl
+          python3 index.py pinned assets.jsonl locks/*.txt
+          rm -rf locks assets.jsonl
+          if git diff --quiet -- public; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git config user.name "dew-wheel-index" && git config user.email "dew-wheel-index@users.noreply.github.com"
+          git add public && git commit -q -m "index: Dew main ${MAIN::12}'s pinned files"
+          git push -q origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+  pages:
+    needs: index
+    if: needs.index.outputs.changed == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml

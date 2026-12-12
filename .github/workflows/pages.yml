@@ -4,16 +4,17 @@
 name: Publish simple index
 on:
   workflow_dispatch:
+  workflow_call:
   push:
     branches: [main]
     paths: ['public/**']
 permissions: {}
-concurrency:
-  group: pages
-  cancel-in-progress: false
 jobs:
   pages:
     runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     permissions:
       contents: read
       pages: write
@@ -22,8 +23,10 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
+      # main as it is now, which a pinned run that called this has just pushed to.
       - uses: actions/checkout@v4
         with:
+          ref: main
           persist-credentials: false
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
