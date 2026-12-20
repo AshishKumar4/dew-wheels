@@ -38,7 +38,7 @@ from pathlib import Path
 PUBLIC = Path(__file__).resolve().parent / "public"
 STAGED = ("jax", "jaxlib", "jax-cuda12-plugin", "jax-cuda12-pjrt", "jax-cuda13-plugin", "jax-cuda13-pjrt")
 """patch_stack.py's STAGED: the JAX fork's projects."""
-MANAGED = (*STAGED, "dew-cutlass-cu12", "dew-cutlass-cu13", "egglog", "fasttext-numpy2-wheel", "flax", "qwix", "tokamax")
+MANAGED = (*STAGED, "dew-cutlass-cu12", "dew-cutlass-cu13", "egglog", "fasttext-numpy2-wheel", "flax", "qwix", "rime", "tokamax")
 """Every project this index serves: the JAX fork's, and each other one a file of which Dew's locks pin that PyPI does
 not hold, or did (a fork's build: AshishKumar4/flax's flax, AshishKumar4/egglog-python's egglog; Dew's own:
 dew-cutlass's earlier releases; or a build of a released version for a platform PyPI has none of:
